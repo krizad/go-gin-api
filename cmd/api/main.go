@@ -11,13 +11,12 @@ import (
 	"github.com/gin-gonic/gin"
 
 	_ "github.com/krizad/go-gin-api/docs"
-	"github.com/krizad/go-gin-api/config"
-	"github.com/krizad/go-gin-api/db"
-	"github.com/krizad/go-gin-api/handlers"
-	"github.com/krizad/go-gin-api/middleware"
-	"github.com/krizad/go-gin-api/repositories"
-	"github.com/krizad/go-gin-api/routes"
-	"github.com/krizad/go-gin-api/services"
+	handler "github.com/krizad/go-gin-api/internal/adapter/handler/http"
+	"github.com/krizad/go-gin-api/internal/adapter/handler/middleware"
+	"github.com/krizad/go-gin-api/internal/adapter/repository/postgres"
+	"github.com/krizad/go-gin-api/internal/core/service"
+	"github.com/krizad/go-gin-api/infrastructure/config"
+	"github.com/krizad/go-gin-api/infrastructure/database"
 )
 
 //	@title			Go Gin Example API
@@ -41,8 +40,8 @@ func main() {
 
 	cfg := config.Load()
 
-	db.Connect(cfg)
-	defer db.Close()
+	database.Connect(cfg)
+	defer database.Close()
 
 	if *migrateCmd != "" {
 		handleMigrateCmd(*migrateCmd)
@@ -50,23 +49,24 @@ func main() {
 	}
 
 	if cfg.AutoMigrate {
-		if err := db.RunMigrations(); err != nil {
+		if err := database.RunMigrations(); err != nil {
 			log.Fatalf("migration failed: %v", err)
 		}
 	} else {
 		log.Println("auto-migrate disabled (set AUTO_MIGRATE=true to enable)")
 	}
 
+	// --- Composition Root (Dependency Injection) ---
+	repo := postgres.NewExampleRepository(database.DB)
+	svc := service.NewExampleService(repo)
+	exampleHandler := handler.NewExampleHandler(svc, repo)
+
 	r := gin.New()
 	r.Use(middleware.Recovery())
 	r.Use(middleware.Logger())
 	r.Use(middleware.CORS())
 
-	repo := repositories.NewExampleRepository(db.DB)
-	svc := services.NewExampleService(repo)
-	exampleHandler := handlers.NewExampleHandler(svc)
-
-	routes.Setup(r, exampleHandler)
+	handler.SetupRouter(r, exampleHandler)
 
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
@@ -86,12 +86,12 @@ func main() {
 func handleMigrateCmd(cmd string) {
 	switch cmd {
 	case "up":
-		if err := db.RunMigrations(); err != nil {
+		if err := database.RunMigrations(); err != nil {
 			log.Fatalf("migration up failed: %v", err)
 		}
 		log.Println("migrations applied successfully")
 	case "down":
-		if err := db.RollbackMigrations(); err != nil {
+		if err := database.RollbackMigrations(); err != nil {
 			log.Fatalf("migration down failed: %v", err)
 		}
 		log.Println("migrations rolled back successfully")

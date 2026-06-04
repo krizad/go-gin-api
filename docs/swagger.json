@@ -34,7 +34,7 @@
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/dto.BaseResponse"
+                                    "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                                 },
                                 {
                                     "type": "object",
@@ -42,7 +42,7 @@
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/dto.ExampleResponse"
+                                                "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse"
                                             }
                                         }
                                     }
@@ -53,7 +53,7 @@
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     }
                 }
@@ -77,7 +77,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.CreateExampleRequest"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.CreateExampleRequest"
                         }
                     }
                 ],
@@ -87,13 +87,13 @@
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/dto.BaseResponse"
+                                    "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/dto.ExampleResponse"
+                                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse"
                                         }
                                     }
                                 }
@@ -103,13 +103,13 @@
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     }
                 }
@@ -140,13 +140,13 @@
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/dto.BaseResponse"
+                                    "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/dto.ExampleResponse"
+                                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse"
                                         }
                                     }
                                 }
@@ -156,19 +156,19 @@
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     }
                 }
@@ -199,13 +199,13 @@
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/dto.BaseResponse"
+                                    "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/dto.ExampleResponse"
+                                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse"
                                         }
                                     }
                                 }
@@ -215,19 +215,19 @@
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     }
                 }
@@ -258,7 +258,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.UpdateExampleRequest"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.UpdateExampleRequest"
                         }
                     }
                 ],
@@ -268,13 +268,13 @@
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/dto.BaseResponse"
+                                    "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/dto.ExampleResponse"
+                                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse"
                                         }
                                     }
                                 }
@@ -284,19 +284,19 @@
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     }
                 }
@@ -325,13 +325,13 @@
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/dto.BaseResponse"
+                                    "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/dto.ExampleDeleteResponse"
+                                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleDeleteResponse"
                                         }
                                     }
                                 }
@@ -341,19 +341,19 @@
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     }
                 }
@@ -384,7 +384,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.PatchExampleRequest"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.PatchExampleRequest"
                         }
                     }
                 ],
@@ -394,13 +394,13 @@
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/dto.BaseResponse"
+                                    "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/dto.ExampleResponse"
+                                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse"
                                         }
                                     }
                                 }
@@ -410,19 +410,19 @@
                     "400": {
                         "description": "Bad Request",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "404": {
                         "description": "Not Found",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "500": {
                         "description": "Internal Server Error",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     }
                 }
@@ -442,13 +442,13 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     },
                     "503": {
                         "description": "Service Unavailable",
                         "schema": {
-                            "$ref": "#/definitions/dto.BaseResponse"
+                            "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse"
                         }
                     }
                 }
@@ -456,7 +456,7 @@
         }
     },
     "definitions": {
-        "dto.BaseResponse": {
+        "github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse": {
             "type": "object",
             "properties": {
                 "data": {},
@@ -468,14 +468,14 @@
                     "type": "string"
                 },
                 "meta": {
-                    "$ref": "#/definitions/dto.Meta"
+                    "$ref": "#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.Meta"
                 },
                 "success": {
                     "type": "boolean"
                 }
             }
         },
-        "dto.CreateExampleRequest": {
+        "github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.CreateExampleRequest": {
             "type": "object",
             "required": [
                 "email",
@@ -492,7 +492,7 @@
                 }
             }
         },
-        "dto.ExampleDeleteResponse": {
+        "github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleDeleteResponse": {
             "type": "object",
             "properties": {
                 "id": {
@@ -500,7 +500,7 @@
                 }
             }
         },
-        "dto.ExampleResponse": {
+        "github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse": {
             "type": "object",
             "properties": {
                 "created_at": {
@@ -525,7 +525,7 @@
                 }
             }
         },
-        "dto.Meta": {
+        "github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.Meta": {
             "type": "object",
             "properties": {
                 "page": {
@@ -539,7 +539,7 @@
                 }
             }
         },
-        "dto.PatchExampleRequest": {
+        "github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.PatchExampleRequest": {
             "type": "object",
             "properties": {
                 "email": {
@@ -552,7 +552,7 @@
                 }
             }
         },
-        "dto.UpdateExampleRequest": {
+        "github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.UpdateExampleRequest": {
             "type": "object",
             "required": [
                 "email",

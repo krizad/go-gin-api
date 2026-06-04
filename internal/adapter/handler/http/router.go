@@ -1,14 +1,12 @@
-package routes
+package http
 
 import (
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
-
-	"github.com/krizad/go-gin-api/handlers"
 )
 
-func Setup(r *gin.Engine, eh *handlers.ExampleHandler) {
+func SetupRouter(r *gin.Engine, eh *ExampleHandler) {
 	r.GET("/", func(c *gin.Context) {
 		c.Redirect(302, "/swagger/index.html")
 	})

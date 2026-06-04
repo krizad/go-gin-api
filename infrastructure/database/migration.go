@@ -1,39 +1,14 @@
-package db
+package database
 
 import (
-	"database/sql"
 	"fmt"
-	"log"
-	"time"
 
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/database/postgres"
 	"github.com/golang-migrate/migrate/v4/source/iofs"
-	_ "github.com/lib/pq"
 
-	"github.com/krizad/go-gin-api/config"
 	"github.com/krizad/go-gin-api/migrations"
 )
-
-var DB *sql.DB
-
-func Connect(cfg *config.Config) {
-	var err error
-	DB, err = sql.Open("postgres", cfg.DSN())
-	if err != nil {
-		log.Fatalf("failed to open database: %v", err)
-	}
-
-	DB.SetMaxOpenConns(25)
-	DB.SetMaxIdleConns(5)
-	DB.SetConnMaxLifetime(5 * time.Minute)
-
-	if err = DB.Ping(); err != nil {
-		log.Fatalf("failed to ping database: %v", err)
-	}
-
-	fmt.Println("connected to PostgreSQL")
-}
 
 func RunMigrations() error {
 	source, err := iofs.New(migrations.FS, ".")
@@ -115,10 +90,4 @@ func ForceMigration(version int) error {
 
 	fmt.Printf("migrations: forced to version %d\n", version)
 	return nil
-}
-
-func Close() {
-	if DB != nil {
-		DB.Close()
-	}
 }

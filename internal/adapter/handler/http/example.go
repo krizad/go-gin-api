@@ -1,4 +1,4 @@
-package handlers
+package http
 
 import (
 	"net/http"
@@ -6,17 +6,17 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/krizad/go-gin-api/db"
-	"github.com/krizad/go-gin-api/dto"
-	"github.com/krizad/go-gin-api/services"
+	"github.com/krizad/go-gin-api/internal/adapter/handler/http/dto"
+	"github.com/krizad/go-gin-api/internal/core/port"
 )
 
 type ExampleHandler struct {
-	service services.ExampleService
+	service port.ExampleService
+	health  port.HealthChecker
 }
 
-func NewExampleHandler(service services.ExampleService) *ExampleHandler {
-	return &ExampleHandler{service: service}
+func NewExampleHandler(service port.ExampleService, health port.HealthChecker) *ExampleHandler {
+	return &ExampleHandler{service: service, health: health}
 }
 
 // ListExamples godoc
@@ -87,7 +87,7 @@ func (h *ExampleHandler) CreateExample(c *gin.Context) {
 		return
 	}
 
-	example, err := h.service.CreateExample(c.Request.Context(), req)
+	example, err := h.service.CreateExample(c.Request.Context(), req.Name, req.Email)
 	if err != nil {
 		dto.Error(c, http.StatusInternalServerError, err.Error())
 		return
@@ -102,7 +102,7 @@ func (h *ExampleHandler) CreateExample(c *gin.Context) {
 //	@tags			examples
 //	@accept			json
 //	@produce		json
-//	@param			id		path		int							true	"Example ID"
+//	@param			id		path		int						true	"Example ID"
 //	@param			request	body		dto.UpdateExampleRequest	true	"Example payload"
 //	@success		200		{object}	dto.BaseResponse{data=dto.ExampleResponse}
 //	@failure		400		{object}	dto.BaseResponse
@@ -122,7 +122,7 @@ func (h *ExampleHandler) UpdateExample(c *gin.Context) {
 		return
 	}
 
-	example, err := h.service.UpdateExample(c.Request.Context(), id, req)
+	example, err := h.service.UpdateExample(c.Request.Context(), id, req.Name, req.Email)
 	if err != nil {
 		dto.Error(c, http.StatusInternalServerError, err.Error())
 		return
@@ -141,7 +141,7 @@ func (h *ExampleHandler) UpdateExample(c *gin.Context) {
 //	@tags			examples
 //	@accept			json
 //	@produce		json
-//	@param			id		path		int							true	"Example ID"
+//	@param			id		path		int						true	"Example ID"
 //	@param			request	body		dto.PatchExampleRequest	true	"Fields to patch"
 //	@success		200		{object}	dto.BaseResponse{data=dto.ExampleResponse}
 //	@failure		400		{object}	dto.BaseResponse
@@ -166,7 +166,7 @@ func (h *ExampleHandler) PatchExample(c *gin.Context) {
 		return
 	}
 
-	example, err := h.service.PatchExample(c.Request.Context(), id, req)
+	example, err := h.service.PatchExample(c.Request.Context(), id, req.Name, req.Email)
 	if err != nil {
 		dto.Error(c, http.StatusInternalServerError, err.Error())
 		return
@@ -237,7 +237,7 @@ func (h *ExampleHandler) GetExampleByEmail(c *gin.Context) {
 		dto.Error(c, http.StatusNotFound, "example not found")
 		return
 	}
-	
+
 	dto.OK(c, dto.ToExampleResponse(example))
 }
 
@@ -251,7 +251,7 @@ func (h *ExampleHandler) GetExampleByEmail(c *gin.Context) {
 //	@failure		503	{object}	dto.BaseResponse
 //	@router			/health [get]
 func (h *ExampleHandler) HealthCheck(c *gin.Context) {
-	if err := db.DB.Ping(); err != nil {
+	if err := h.health.Ping(c.Request.Context()); err != nil {
 		dto.Error(c, http.StatusServiceUnavailable, "health check failed", err.Error())
 		return
 	}

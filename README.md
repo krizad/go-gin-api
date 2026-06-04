@@ -9,25 +9,35 @@ RESTful CRUD API built with Go and Gin framework, connected to PostgreSQL.
 - **golang-migrate** for database migrations
 - **swaggo/gin-swagger** for API documentation
 
-## Project Structure
+## Project Structure (Hexagonal Architecture)
 
 ```
-├── main.go                 # Entry point
-├── Makefile                # Build & dev commands
-├── docker-compose.yml      # PostgreSQL container
-├── config/config.go        # Environment config loader
-├── db/db.go                # Database connection & migration runner
-├── models/example.go       # Database models & request structs
-├── repositories/example.go # SQL query layer
-├── handlers/example.go     # HTTP handlers
-├── dto/
-│   ├── response.go         # Base response wrapper (standardized JSON)
-│   └── example.go          # Example DTOs & model converters
-├── routes/routes.go        # Route definitions
-├── middleware/middleware.go # Logger, CORS, panic recovery
-├── migrations/             # Versioned SQL migration files
-└── docs/                   # Generated Swagger docs
+├── cmd/api/main.go                          # Entry point & Composition Root
+├── internal/
+│   ├── core/
+│   │   ├── domain/example.go                # Pure business struct + rules + errors
+│   │   ├── port/input.go                    # Input ports (service interfaces)
+│   │   ├── port/output.go                   # Output ports (repository interfaces)
+│   │   └── service/example.go               # Use-case implementations
+│   └── adapter/
+│       ├── handler/http/example.go          # HTTP handlers (Gin)
+│       ├── handler/http/router.go           # Route definitions
+│       ├── handler/http/dto/                # Request/Response DTOs & mappers
+│       ├── handler/middleware/middleware.go  # Logger, CORS, panic recovery
+│       └── repository/postgres/
+│           ├── example.go                   # PostgreSQL repository
+│           ├── mapper.go                    # entity ↔ domain mapper
+│           └── entity/example.go            # DB-mapped struct
+├── infrastructure/
+│   ├── config/config.go                     # Environment config loader
+│   └── database/                            # DB connection & migrations
+├── migrations/                              # Versioned SQL migration files
+├── docs/                                    # Generated Swagger docs
+├── Makefile                                 # Build & dev commands
+└── docker-compose.yml                       # PostgreSQL container
 ```
+
+> See [Architecture.md](Architecture.md) for detailed documentation.
 
 ## Getting Started
 

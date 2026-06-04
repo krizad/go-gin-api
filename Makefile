@@ -13,10 +13,10 @@ help: ## Show this help message
 		awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-16s\033[0m %s\n", $$1, $$2}'
 
 run: swagger ## Run the API server
-	$(GO) run main.go
+	$(GO) run cmd/api/main.go
 
 build: ## Build the binary
-	$(GO) build -o bin/$(APP_NAME) main.go
+	$(GO) build -o bin/$(APP_NAME) cmd/api/main.go
 
 clean: ## Remove build artifacts
 	rm -rf bin/
@@ -28,7 +28,7 @@ lint: ## Run go vet
 	$(GO) vet ./...
 
 swagger: ## Generate swagger docs
-	PATH="$(HOME)/go/bin:$$PATH" $(SWAG) init -g main.go --parseDependency --parseInternal
+	PATH="$(HOME)/go/bin:$$PATH" $(SWAG) init -g cmd/api/main.go --parseDependency --parseInternal
 
 db-up: ## Start PostgreSQL container
 	$(DOCKER) up -d
@@ -41,13 +41,13 @@ db-reset: ## Stop, remove volumes, and restart PostgreSQL
 	$(DOCKER) up -d
 
 migrate-up: ## Run database migrations up
-	$(GO) run main.go -migrate=up
+	$(GO) run cmd/api/main.go -migrate=up
 
 migrate-down: ## Rollback all database migrations
-	$(GO) run main.go -migrate=down
+	$(GO) run cmd/api/main.go -migrate=down
 
 dev: db-up swagger ## Start PostgreSQL, run migrations, and start the API
 	@echo "waiting for PostgreSQL to be ready..."
 	@sleep 2
-	$(GO) run main.go -migrate=up
-	$(GO) run main.go
+	$(GO) run cmd/api/main.go -migrate=up
+	$(GO) run cmd/api/main.go

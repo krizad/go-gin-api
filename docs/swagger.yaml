@@ -1,6 +1,6 @@
 basePath: /api/v1
 definitions:
-  dto.BaseResponse:
+  github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse:
     properties:
       data: {}
       errors:
@@ -9,11 +9,11 @@ definitions:
       message:
         type: string
       meta:
-        $ref: '#/definitions/dto.Meta'
+        $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.Meta'
       success:
         type: boolean
     type: object
-  dto.CreateExampleRequest:
+  github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.CreateExampleRequest:
     properties:
       email:
         example: john@example.com
@@ -25,12 +25,12 @@ definitions:
     - email
     - name
     type: object
-  dto.ExampleDeleteResponse:
+  github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleDeleteResponse:
     properties:
       id:
         type: integer
     type: object
-  dto.ExampleResponse:
+  github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse:
     properties:
       created_at:
         example: "2024-01-01T00:00:00Z"
@@ -48,7 +48,7 @@ definitions:
         example: "2024-01-01T00:00:00Z"
         type: string
     type: object
-  dto.Meta:
+  github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.Meta:
     properties:
       page:
         type: integer
@@ -57,7 +57,7 @@ definitions:
       total:
         type: integer
     type: object
-  dto.PatchExampleRequest:
+  github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.PatchExampleRequest:
     properties:
       email:
         example: john@example.com
@@ -66,7 +66,7 @@ definitions:
         example: John Doe
         type: string
     type: object
-  dto.UpdateExampleRequest:
+  github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.UpdateExampleRequest:
     properties:
       email:
         example: john@example.com
@@ -102,17 +102,17 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/dto.BaseResponse'
+            - $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
             - properties:
                 data:
                   items:
-                    $ref: '#/definitions/dto.ExampleResponse'
+                    $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse'
                   type: array
               type: object
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
       summary: List all examples
       tags:
       - examples
@@ -126,7 +126,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/dto.CreateExampleRequest'
+          $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.CreateExampleRequest'
       produces:
       - application/json
       responses:
@@ -134,19 +134,19 @@ paths:
           description: Created
           schema:
             allOf:
-            - $ref: '#/definitions/dto.BaseResponse'
+            - $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
             - properties:
                 data:
-                  $ref: '#/definitions/dto.ExampleResponse'
+                  $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
       summary: Create a new example
       tags:
       - examples
@@ -166,23 +166,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/dto.BaseResponse'
+            - $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
             - properties:
                 data:
-                  $ref: '#/definitions/dto.ExampleDeleteResponse'
+                  $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleDeleteResponse'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
       summary: Delete an example
       tags:
       - examples
@@ -201,23 +201,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/dto.BaseResponse'
+            - $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
             - properties:
                 data:
-                  $ref: '#/definitions/dto.ExampleResponse'
+                  $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
       summary: Get an example by ID
       tags:
       - examples
@@ -236,7 +236,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/dto.PatchExampleRequest'
+          $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.PatchExampleRequest'
       produces:
       - application/json
       responses:
@@ -244,23 +244,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/dto.BaseResponse'
+            - $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
             - properties:
                 data:
-                  $ref: '#/definitions/dto.ExampleResponse'
+                  $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
       summary: Partial update an example
       tags:
       - examples
@@ -279,7 +279,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/dto.UpdateExampleRequest'
+          $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.UpdateExampleRequest'
       produces:
       - application/json
       responses:
@@ -287,23 +287,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/dto.BaseResponse'
+            - $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
             - properties:
                 data:
-                  $ref: '#/definitions/dto.ExampleResponse'
+                  $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
       summary: Update an example
       tags:
       - examples
@@ -323,23 +323,23 @@ paths:
           description: OK
           schema:
             allOf:
-            - $ref: '#/definitions/dto.BaseResponse'
+            - $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
             - properties:
                 data:
-                  $ref: '#/definitions/dto.ExampleResponse'
+                  $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.ExampleResponse'
               type: object
         "400":
           description: Bad Request
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "404":
           description: Not Found
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "500":
           description: Internal Server Error
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
       summary: Find example by email
       tags:
       - examples
@@ -352,11 +352,11 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
         "503":
           description: Service Unavailable
           schema:
-            $ref: '#/definitions/dto.BaseResponse'
+            $ref: '#/definitions/github_com_krizad_go-gin-api_internal_adapter_handler_http_dto.BaseResponse'
       summary: API health check
       tags:
       - health
